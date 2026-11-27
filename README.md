@@ -30,4 +30,7 @@ npm start
 
 ## Integrantes
 
-- Kauan Santos
+- Kauan Lucas dos Santos
+- Murilo de Oliveira Marsola
+- Jean Luccas Tavares Carvalho
+- Lucas Bressan de Almeida
