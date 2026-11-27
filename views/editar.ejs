@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <h1><a href="/"><img src="/images/logo.svg" alt="FIBVET" class="logo"></a></h1>
+      <p class="subtitulo">Clínica Veterinária · Editar paciente</p>
+    </header>
+
+    <section class="card">
+      <h2>Editar animal #<%= animal.id %></h2>
+      <form action="/itens/<%= animal.id %>/editar" method="POST" class="formulario">
+        <label>Nome do animal
+          <input type="text" name="nome" required maxlength="100" value="<%= animal.nome %>">
+        </label>
+        <label>Espécie
+          <input type="text" name="especie" required maxlength="50" value="<%= animal.especie %>">
+        </label>
+        <label>Raça
+          <input type="text" name="raca" required maxlength="50" value="<%= animal.raca %>">
+        </label>
+        <label>Idade (anos)
+          <input type="number" name="idade" required min="0" value="<%= animal.idade %>">
+        </label>
+        <label>Tutor
+          <input type="text" name="tutor" required maxlength="100" value="<%= animal.tutor %>">
+        </label>
+        <label>Telefone
+          <input type="tel" name="telefone" required maxlength="15" placeholder="(11) 99999-0000"
+                 pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Digite o telefone com DDD, ex: (11) 99999-0000"
+                 value="<%= animal.telefone %>">
+        </label>
+        <button type="submit">Salvar alterações</button>
+        <a href="/" class="botao-cancelar">Cancelar</a>
+      </form>
+    </section>
+
+    <script src="/javascripts/mascara.js"></script>
+  </body>
+</html>

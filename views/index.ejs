@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <h1><img src="/images/logo.svg" alt="FIB Vet" class="logo"></h1>
+      <p class="subtitulo">Clínica Veterinária · Cadastro de pacientes</p>
+    </header>
+
+    <section class="card">
+      <h2>Cadastrar novo animal</h2>
+      <form action="/itens" method="POST" class="formulario">
+        <label>Nome do animal
+          <input type="text" name="nome" required maxlength="100">
+        </label>
+        <label>Espécie
+          <input type="text" name="especie" required maxlength="50" placeholder="Cachorro, Gato...">
+        </label>
+        <label>Raça
+          <input type="text" name="raca" required maxlength="50">
+        </label>
+        <label>Idade (anos)
+          <input type="number" name="idade" required min="0" max="200">
+        </label>
+        <label>Tutor
+          <input type="text" name="tutor" required maxlength="100">
+        </label>
+        <label>Telefone
+          <input type="tel" name="telefone" required maxlength="15" placeholder="(11) 99999-0000" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Digite o telefone com DDD, ex: (11) 99999-0000">
+        </label>
+        <button type="submit">Cadastrar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Animais cadastrados (<%= animais.length %>)</h2>
+         <div class="tabela-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Espécie</th>
+              <th>Raça</th>
+              <th>Idade</th>
+              <th>Tutor</th>
+              <th>Telefone</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (animais.length === 0) { %>
+              <tr><td colspan="8">Nenhum animal cadastrado.</td></tr>
+            <% } %>
+            <% animais.forEach(function (animal) { %>
+              <tr>
+                <td><%= animal.id %></td>
+                <td><%= animal.nome %></td>
+                <td><%= animal.especie %></td>
+                <td><%= animal.raca %></td>
+                <td><%= animal.idade %></td>
+                <td><%= animal.tutor %></td>
+                <td><%= animal.telefone %></td>
+                <td>
+                  <div class="acoes">
+                    <a href="/itens/<%= animal.id %>/editar" class="botao botao-editar">Editar</a>
+                    <form action="/itens/<%= animal.id %>/excluir" method="POST"
+                          onsubmit="return confirm('Tem certeza que deseja excluir este animal?')">
+                      <button type="submit" class="botao botao-excluir">Excluir</button>
+                    </form>
+                </div>
+              </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+        <script src="/javascripts/mascara.js">
+          const campoTelefone = document.querySelector('input[name="telefone"]');
+
+          campoTelefone.addEventListener('input', function () {
+            const numeros = campoTelefone.value.replace(/\D/g, '').slice(0, 11);
+            let formatado = numeros;
+
+            if (numeros.length > 10) {        // celular: (11) 99999-0000
+              formatado = `(${numeros.slice(0, 2)}) ${numeros.slice(2, 7)}-${numeros.slice(7)}`;
+            } else if (numeros.length > 6) {  // fixo: (11) 3333-4444
+              formatado = `(${numeros.slice(0, 2)}) ${numeros.slice(2, 6)}-${numeros.slice(6)}`;
+            } else if (numeros.length > 2) {
+              formatado = `(${numeros.slice(0, 2)}) ${numeros.slice(2)}`;
+            } else if (numeros.length > 0) {
+              formatado = `(${numeros}`;
+            }
+
+            campoTelefone.value = formatado;
+          });
+    </script>
+  </body>
+  </body>
+</html>
