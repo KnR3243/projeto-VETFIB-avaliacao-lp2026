@@ -11,6 +11,10 @@ router.get('/', async function (req, res, next) {
   }
 });
 
+router.get('/itens/novo', function (req, res) {
+  res.render('cadastro', { title: 'Cadastrar animal - FIBVET' });
+});
+
 router.post('/itens', async function (req, res, next) {
   try {
     const { nome, especie, raca, idade, tutor, telefone } = req.body;

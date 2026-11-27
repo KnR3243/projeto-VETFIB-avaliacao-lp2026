@@ -228,3 +228,201 @@ tbody tr:hover {
 .botao-cancelar:hover {
   background-color: #4b5563;
 }
+
+
+/* Layout do site */
+
+.site {
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.cabecalho {
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.logo-menu {
+  width: 170px;
+  display: block;
+}
+
+.menu-principal {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.menu-principal a {
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu-principal a:hover {
+  color: var(--verde);
+}
+
+.menu-principal .botao-principal {
+  color: #fff;
+}
+
+.botao-principal,
+.botao-secundario {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.botao-principal {
+  background-color: var(--laranja);
+  color: #fff;
+}
+
+.botao-principal:hover {
+  background-color: #d97706;
+}
+
+.botao-secundario {
+  border: 2px solid var(--verde);
+  color: var(--verde);
+  margin-left: 8px;
+}
+
+.botao-secundario:hover {
+  background-color: var(--verde);
+  color: #fff;
+}
+
+.banner {
+  background-color: var(--verde-claro);
+  padding: 60px 0;
+}
+
+.banner-conteudo {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.banner-texto {
+  flex: 1;
+}
+
+.banner-texto h1 {
+  margin: 0 0 16px;
+  font-size: 42px;
+  color: var(--verde-escuro);
+}
+
+.banner-texto p {
+  margin: 0 0 28px;
+  font-size: 18px;
+}
+
+.banner-imagem {
+  flex: 1;
+  width: 50%;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.secao {
+  padding: 50px 0;
+  scroll-margin-top: 60px;
+}
+
+.secao-clara {
+  background-color: #fff;
+}
+
+.secao .card {
+  margin: 0;
+}
+
+.titulo-secao {
+  text-align: center;
+  margin: 0 0 30px;
+  color: var(--verde);
+}
+
+.servicos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.servico {
+  padding: 24px;
+  background-color: #fff;
+  border-radius: 12px;
+  border-top: 5px solid var(--laranja);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.servico h3 {
+  margin: 0 0 8px;
+  color: var(--verde);
+}
+
+.servico p {
+  margin: 0;
+}
+
+.rodape {
+  margin-top: auto;
+  background-color: var(--verde-escuro);
+  color: #fff;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.rodape p {
+  margin: 4px 0;
+}
+
+@media (max-width: 768px) {
+  .banner-conteudo {
+    flex-direction: column;
+  }
+
+  .banner-imagem {
+    width: 100%;
+  }
+
+  .banner-texto h1 {
+    font-size: 30px;
+  }
+
+  .cabecalho-conteudo {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .menu-principal {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

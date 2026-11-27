@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body class="site">
+    <header class="cabecalho">
+      <div class="container cabecalho-conteudo">
+        <a href="/"><img src="/images/logo.svg" alt="FIBVET" class="logo-menu"></a>
+        <nav class="menu-principal">
+          <a href="/#inicio">Início</a>
+          <a href="/#servicos">Serviços</a>
+          <a href="/#pacientes">Pacientes</a>
+          <a href="/itens/novo" class="botao-principal">Cadastrar</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="secao">
+      <div class="container">
+        <div class="card">
+          <h2>Cadastrar novo animal</h2>
+          <form action="/itens" method="POST" class="formulario">
+            <label>Nome do animal
+              <input type="text" name="nome" required maxlength="100">
+            </label>
+            <label>Espécie
+              <input type="text" name="especie" required maxlength="50" placeholder="Cachorro, Gato...">
+            </label>
+            <label>Raça
+              <input type="text" name="raca" required maxlength="50">
+            </label>
+            <label>Idade (anos)
+              <input type="number" name="idade" required min="0">
+            </label>
+            <label>Tutor
+              <input type="text" name="tutor" required maxlength="100">
+            </label>
+            <label>Telefone
+              <input type="tel" name="telefone" required maxlength="15" placeholder="(11) 99999-0000" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Digite o telefone com DDD, ex: (11) 99999-0000">
+            </label>
+            <button type="submit">Cadastrar</button>
+            <a href="/" class="botao-cancelar">Cancelar</a>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="rodape">
+      <p>FIBVET - Clínica Veterinária</p>
+      <p>(11) 4000-0000 · contato@fibvet.com.br</p>
+    </footer>
+
+    <script src="/javascripts/mascara.js"></script>
+  </body>
+</html>

@@ -6,101 +6,103 @@
     <title><%= title %></title>
     <link rel="stylesheet" href="/stylesheets/style.css" />
   </head>
-  <body>
-    <header class="topo">
-      <h1><img src="/images/logo.svg" alt="FIB Vet" class="logo"></h1>
-      <p class="subtitulo">Clínica Veterinária · Cadastro de pacientes</p>
+  <body class="site">
+    <header class="cabecalho">
+      <div class="container cabecalho-conteudo">
+        <a href="/"><img src="/images/logo.svg" alt="FIBVET" class="logo-menu"></a>
+        <nav class="menu-principal">
+          <a href="#inicio">Início</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#pacientes">Pacientes</a>
+          <a href="/itens/novo" class="botao-principal">Cadastrar</a>
+        </nav>
+      </div>
     </header>
 
-    <section class="card">
-      <h2>Cadastrar novo animal</h2>
-      <form action="/itens" method="POST" class="formulario">
-        <label>Nome do animal
-          <input type="text" name="nome" required maxlength="100">
-        </label>
-        <label>Espécie
-          <input type="text" name="especie" required maxlength="50" placeholder="Cachorro, Gato...">
-        </label>
-        <label>Raça
-          <input type="text" name="raca" required maxlength="50">
-        </label>
-        <label>Idade (anos)
-          <input type="number" name="idade" required min="0" max="200">
-        </label>
-        <label>Tutor
-          <input type="text" name="tutor" required maxlength="100">
-        </label>
-        <label>Telefone
-          <input type="tel" name="telefone" required maxlength="15" placeholder="(11) 99999-0000" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Digite o telefone com DDD, ex: (11) 99999-0000">
-        </label>
-        <button type="submit">Cadastrar</button>
-      </form>
-    </section>
-
-    <section class="card">
-      <h2>Animais cadastrados (<%= animais.length %>)</h2>
-         <div class="tabela-container">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Nome</th>
-              <th>Espécie</th>
-              <th>Raça</th>
-              <th>Idade</th>
-              <th>Tutor</th>
-              <th>Telefone</th>
-              <th>Ações</th>
-            </tr>
-          </thead>
-          <tbody>
-            <% if (animais.length === 0) { %>
-              <tr><td colspan="8">Nenhum animal cadastrado.</td></tr>
-            <% } %>
-            <% animais.forEach(function (animal) { %>
-              <tr>
-                <td><%= animal.id %></td>
-                <td><%= animal.nome %></td>
-                <td><%= animal.especie %></td>
-                <td><%= animal.raca %></td>
-                <td><%= animal.idade %></td>
-                <td><%= animal.tutor %></td>
-                <td><%= animal.telefone %></td>
-                <td>
-                  <div class="acoes">
-                    <a href="/itens/<%= animal.id %>/editar" class="botao botao-editar">Editar</a>
-                    <form action="/itens/<%= animal.id %>/excluir" method="POST"
-                          onsubmit="return confirm('Tem certeza que deseja excluir este animal?')">
-                      <button type="submit" class="botao botao-excluir">Excluir</button>
-                    </form>
-                </div>
-              </td>
-              </tr>
-            <% }); %>
-          </tbody>
-        </table>
+    <section class="banner" id="inicio">
+      <div class="container banner-conteudo">
+        <div class="banner-texto">
+          <h1>Cuidando do seu pet com carinho</h1>
+          <p>Consultas, vacinas e banho e tosa em um só lugar.</p>
+          <a href="/itens/novo" class="botao-principal">Cadastrar animal</a>
+          <a href="#pacientes" class="botao-secundario">Ver pacientes</a>
+        </div>
+        <img src="/images/banner.jpg" alt="Veterinário com um cachorro" class="banner-imagem">
       </div>
     </section>
-        <script src="/javascripts/mascara.js">
-          const campoTelefone = document.querySelector('input[name="telefone"]');
 
-          campoTelefone.addEventListener('input', function () {
-            const numeros = campoTelefone.value.replace(/\D/g, '').slice(0, 11);
-            let formatado = numeros;
+    <section class="secao" id="servicos">
+      <div class="container">
+        <h2 class="titulo-secao">Nossos serviços</h2>
+        <div class="servicos">
+          <div class="servico">
+            <h3>Consultas</h3>
+            <p>Atendimento para cães, gatos e outros animais.</p>
+          </div>
+          <div class="servico">
+            <h3>Vacinação</h3>
+            <p>Aplicação de vacinas.</p>
+          </div>
+          <div class="servico">
+            <h3>Banho e tosa</h3>
+            <p>Banho, tosa e higiene.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            if (numeros.length > 10) {        // celular: (11) 99999-0000
-              formatado = `(${numeros.slice(0, 2)}) ${numeros.slice(2, 7)}-${numeros.slice(7)}`;
-            } else if (numeros.length > 6) {  // fixo: (11) 3333-4444
-              formatado = `(${numeros.slice(0, 2)}) ${numeros.slice(2, 6)}-${numeros.slice(6)}`;
-            } else if (numeros.length > 2) {
-              formatado = `(${numeros.slice(0, 2)}) ${numeros.slice(2)}`;
-            } else if (numeros.length > 0) {
-              formatado = `(${numeros}`;
-            }
+    <section class="secao secao-clara" id="pacientes">
+      <div class="container">
+        <h2 class="titulo-secao">Animais cadastrados (<%= animais.length %>)</h2>
+        <div class="card">
+          <div class="tabela-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Espécie</th>
+                  <th>Raça</th>
+                  <th>Idade</th>
+                  <th>Tutor</th>
+                  <th>Telefone</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if (animais.length === 0) { %>
+                  <tr><td colspan="8">Nenhum animal cadastrado.</td></tr>
+                <% } %>
+                <% animais.forEach(function (animal) { %>
+                  <tr>
+                    <td><%= animal.id %></td>
+                    <td><%= animal.nome %></td>
+                    <td><%= animal.especie %></td>
+                    <td><%= animal.raca %></td>
+                    <td><%= animal.idade %></td>
+                    <td><%= animal.tutor %></td>
+                    <td><%= animal.telefone %></td>
+                    <td>
+                      <div class="acoes">
+                        <a href="/itens/<%= animal.id %>/editar" class="botao botao-editar">Editar</a>
+                        <form action="/itens/<%= animal.id %>/excluir" method="POST"
+                              onsubmit="return confirm('Tem certeza que deseja excluir este animal?')">
+                          <button type="submit" class="botao botao-excluir">Excluir</button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            campoTelefone.value = formatado;
-          });
-    </script>
-  </body>
+    <footer class="rodape">
+      <p>FIBVET - Clínica Veterinária</p>
+      <p>(11) 4000-0000 · contato@fibvet.com.br</p>
+    </footer>
   </body>
 </html>
